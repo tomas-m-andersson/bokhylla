@@ -315,7 +315,14 @@ h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;backg
 footer{font-style:italic}
 #msg{border-radius:14px}
 @media (prefers-reduced-motion:no-preference){.kort,.sek,.appnav button,.knapp{transition:transform .2s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease}}
-@media (min-width: 900px){ .kort{padding-left:22px} }
+/* Inga färgade kanter till vänster */
+.kort{box-shadow:0 1px 0 var(--line),0 8px 22px var(--skugga);padding-left:14px}
+.sek.status{box-shadow:0 1px 0 var(--line),0 8px 22px var(--skugga);padding-left:18px}
+@media (min-width: 900px){
+  .kort{padding-left:14px}
+  .sek.status{padding-left:18px}
+}
+@media (min-width: 900px) and (hover: hover){ .kort:hover{box-shadow:0 1px 0 var(--line),0 14px 30px var(--skugga)} }
 </style>
 </head>
 <body>
