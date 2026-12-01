@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:21:24.952Z",
+  "uppdaterad": "2026-12-01T20:21:35.850Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -26,7 +26,7 @@
       "title": "A Memory of Light",
       "authors": "Robert Jordan, Brandon Sanderson",
       "year": "2013",
-      "cover": 14658328,
+      "cover": 7252895,
       "pages": 920,
       "added": "2026-11-15",
       "addedAt": 1794697392253,
@@ -35,7 +35,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697395840,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156493926
     },
     {
       "id": "OL7924143W",
