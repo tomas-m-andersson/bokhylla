@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:18:35.224Z",
+  "uppdaterad": "2026-12-01T20:18:56.596Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -230,7 +230,7 @@
       "title": "The Eye of the World",
       "authors": "Robert Jordan",
       "year": "1990",
-      "cover": 980232,
+      "cover": 15087256,
       "pages": 782,
       "added": "2026-11-15",
       "addedAt": 1794697386451,
@@ -239,7 +239,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397900,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156334685
     },
     {
       "id": "OL7924208W",
