@@ -215,9 +215,10 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 .r-knappar .r-add{padding:0 12px}
 .vaxla{display:flex;flex-wrap:wrap;gap:8px}
 .vaxla button{height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:6px}
-.vaxla button svg{width:18px;height:18px;opacity:0}
+.vaxla button{justify-content:center}
+.vaxla button svg{width:18px;height:18px;display:none}
 .vaxla button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-.vaxla button[aria-pressed="true"] svg{opacity:1}
+.vaxla button[aria-pressed="true"] svg{display:block;margin-left:-4px}
 .forklaring{color:var(--mut);font-size:.88rem;margin:10px 0 0}
 
 /* Skanner */
