@@ -221,6 +221,18 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 .vaxla button[aria-pressed="true"] svg{display:block;margin-left:-4px}
 .forklaring{color:var(--mut);font-size:.88rem;margin:10px 0 0}
 
+/* Byt omslag */
+.omslagknapp{margin-top:12px;height:38px;padding:0 14px;font-size:.88rem}
+.omslagval{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
+.omslagval button{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;color:var(--mut);font-size:.8rem;font-weight:700}
+.omslagval img,.omslagval .ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px 9px 9px 3px;background:var(--bg);
+  box-shadow:inset 3px 0 0 rgba(0,0,0,.08),0 2px 3px rgba(60,35,15,.18),0 8px 18px rgba(60,35,15,.14);outline:3px solid transparent;outline-offset:3px}
+.omslagval .ph{display:grid;place-items:center;color:var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),color-mix(in srgb,var(--c-soon) 18%,var(--card)))}
+.omslagval .ph svg{width:30px;height:30px}
+.omslagval button[aria-pressed="true"] img,.omslagval button[aria-pressed="true"] .ph{outline-color:var(--acc)}
+.omslagval button[aria-pressed="true"]{color:var(--acc)}
+@media (hover:hover){.omslagval button:hover img{transform:translateY(-2px)}}
+
 /* Skanner */
 .kamera{position:relative;width:100%;aspect-ratio:4/3;background:#000;border-radius:20px;overflow:hidden}
 .kamera video{width:100%;height:100%;object-fit:cover;display:block}
@@ -859,7 +871,8 @@ footer{font-style:italic}
     h += '<div class="bokhuvud">' + (cover ? '<img alt="" src="' + esc(cover) + '">' : '<div class="ph">' + ICON_BOK + '</div>') +
       '<div><h2 class="rubrik">' + esc(it.title) + '</h2>' +
       (it.authors ? '<p class="forfattare">' + esc(it.authors) + '</p>' : '') +
-      '<div class="meta">' + pills.join('') + '</div></div></div>';
+      '<div class="meta">' + pills.join('') + '</div>' +
+      '<button type="button" class="knapp omslagknapp" data-act="omslag">Byt omslag</button></div></div>';
     h += '<div class="sek status ' + st + '"><div class="storstatus">' + esc(stText) + '</div>' +
       '<div class="liten">Tillagd ' + esc(it.added || '') + '</div></div>';
     h += '<div class="sek"><h3>Listor</h3><div class="vaxla">' +
@@ -901,7 +914,84 @@ footer{font-style:italic}
       if (!ark.hidden) { const y = arkInnehall.scrollTop; arkInnehall.innerHTML = detailHtml(it, n); bindDetail(it); arkInnehall.scrollTop = y; }
     }
   }
+  /* ---------- Byt omslag ---------- */
+  // Samlar alla omslag som finns för boken: från Open Library (alla utgåvor) och Google Books
+  async function coverCandidates(it) {
+    const out = [], seen = new Set();
+    const addOl = id => { if (id > 0 && !seen.has('ol' + id)) { seen.add('ol' + id); out.push({ cover: id }); } };
+    const addGb = url => { url = httpsUrl(url); if (url && !seen.has(url)) { seen.add(url); out.push({ img: url }); } };
+    if (it.cover) addOl(it.cover); else if (it.img) addGb(it.img);   // nuvarande omslag först
+    const title = String(it.title || '').split(/[(:]/)[0].trim();
+    const author = (it.authors || '').split(',')[0].trim();
+    let workId = String(it.id).startsWith('GB-') ? null : it.id;
+    const jobs = [];
+    jobs.push((async () => {
+      if (!workId && title) {
+        try {
+          const sr = await getJson(OL + '/search.json?title=' + encodeURIComponent(title) + (author ? '&author=' + encodeURIComponent(author) : '') + '&limit=1&fields=key', 'ol');
+          if (sr && sr.docs && sr.docs[0]) workId = String(sr.docs[0].key).replace('/works/', '');
+        } catch (e) {}
+      }
+      if (!workId) return;
+      try { const w = await getJson(OL + '/works/' + encodeURIComponent(workId) + '.json', 'ol'); ((w && w.covers) || []).forEach(addOl); } catch (e) {}
+      try {
+        const ed = await getJson(OL + '/works/' + encodeURIComponent(workId) + '/editions.json?limit=80', 'ol');
+        const lang = e => ((e.languages || [])[0] || {}).key || '';
+        const rank = e => lang(e) === '/languages/swe' ? 0 : lang(e) === '/languages/eng' ? 1 : 2;
+        ((ed && ed.entries) || []).sort((a, b) => rank(a) - rank(b)).forEach(e => (e.covers || []).forEach(addOl));
+      } catch (e) {}
+    })());
+    jobs.push((async () => {
+      if (!title) return;
+      try {
+        const g = await getJson(GB + '?q=' + encodeURIComponent('intitle:' + title + (author ? ' inauthor:' + author : '')) + '&maxResults=15', 'gb');
+        ((g && g.items) || []).forEach(v => { const l = v.volumeInfo && v.volumeInfo.imageLinks; if (l) addGb(l.thumbnail || l.smallThumbnail); });
+      } catch (e) {}
+    })());
+    await Promise.all(jobs);
+    return out.slice(0, 48);
+  }
+  const candUrl = c => c.cover ? 'https://covers.openlibrary.org/b/id/' + encodeURIComponent(c.cover) + '-M.jpg?default=false' : c.img;
+  const isCurrent = (it, c) => c.none ? (!it.cover && !it.img) : c.cover ? it.cover === c.cover : (!it.cover && httpsUrl(it.img) === c.img);
+  function coverPickerHtml(it, cands) {
+    let h = '<div class="ark-body utanbild"><h2 class="rubrik">Byt omslag</h2>' +
+      '<p class="liten" style="margin:0 0 14px">Välj det omslag som ser ut som din bok. Bilderna kommer från olika utgåvor hos Open Library och Google Books.</p>';
+    h += '<div class="sek">';
+    if (!cands) h += '<p class="beskrivning liten">Letar efter omslag…</p>';
+    else {
+      const all = [...cands, { none: true }];
+      h += '<div class="omslagval">' + all.map((c, i) =>
+        '<button type="button" data-val="' + i + '" aria-pressed="' + isCurrent(it, c) + '">' +
+          (c.none ? '<div class="ph">' + ICON_BOK + '</div><span>Inget omslag</span>'
+                  : '<img alt="" loading="lazy" src="' + esc(candUrl(c)) + '" onerror="this.parentNode.remove()"><span>' + (c.cover ? 'Open Library' : 'Google Books') + '</span>') +
+        '</button>').join('') + '</div>';
+      if (!cands.length) h += '<p class="liten" style="margin:12px 0 0">Hittade inga andra omslag för den här boken.</p>';
+    }
+    h += '</div><div class="atgarder"><button type="button" class="knapp" id="omslagTillbaka">Tillbaka till boken</button></div></div>';
+    return h;
+  }
+  async function openCoverPicker(it) {
+    openSheet(coverPickerHtml(it, null));
+    const back = () => openDetail(it);
+    $('#omslagTillbaka').addEventListener('click', back);
+    const cands = await coverCandidates(it);
+    if (ark.hidden || !document.getElementById('omslagTillbaka')) return;
+    arkInnehall.innerHTML = coverPickerHtml(it, cands);
+    $('#omslagTillbaka').addEventListener('click', back);
+    const all = [...cands, { none: true }];
+    arkInnehall.querySelectorAll('[data-val]').forEach(b => b.addEventListener('click', () => {
+      const c = all[+b.dataset.val];
+      if (c.cover) { it.cover = c.cover; delete it.img; }
+      else if (c.img) { it.img = c.img; delete it.cover; }
+      else { delete it.cover; delete it.img; }
+      changed(it); render();
+      toast('Omslaget är bytt');
+      openDetail(it);
+    }));
+  }
+
   function bindDetail(it) {
+    arkInnehall.querySelector('[data-act="omslag"]').addEventListener('click', () => openCoverPicker(it));
     arkInnehall.querySelectorAll('[data-lista]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.lista;
       if (k === 'read') {
