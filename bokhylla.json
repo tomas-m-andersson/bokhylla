@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:19:12.298Z",
+  "uppdaterad": "2026-12-01T20:19:27.585Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -196,7 +196,7 @@
       "title": "The Fires of Heaven",
       "authors": "Robert Jordan",
       "year": "1993",
-      "cover": 603821,
+      "cover": 182397,
       "pages": 894,
       "added": "2026-11-15",
       "addedAt": 1794697387182,
@@ -205,7 +205,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397570,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156365671
     },
     {
       "id": "OL7924207W",
