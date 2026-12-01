@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:22:19.625Z",
+  "uppdaterad": "2026-12-01T20:27:24.590Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -18,7 +18,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697395614,
-      "updatedAt": 1796156503636
+      "updatedAt": 1796156831995,
+      "series": "The Wheel of Time",
+      "seriesNo": "13"
     },
     {
       "id": "OL16799133W",
@@ -35,7 +37,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697395840,
-      "updatedAt": 1796156493926
+      "updatedAt": 1796156832614,
+      "series": "The Wheel of Time",
+      "seriesNo": "14"
     },
     {
       "id": "OL7924143W",
@@ -52,7 +56,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396023,
-      "updatedAt": 1796156482942
+      "updatedAt": 1796156833364,
+      "series": "The Wheel of Time",
+      "seriesNo": "3"
     },
     {
       "id": "OL1946681W",
@@ -69,7 +75,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396184,
-      "updatedAt": 1796156472551
+      "updatedAt": 1796156834065,
+      "series": "The Wheel of Time",
+      "seriesNo": "12"
     },
     {
       "id": "OL7924161W",
@@ -86,7 +94,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396367,
-      "updatedAt": 1796156462518
+      "updatedAt": 1796156834065,
+      "series": "The Wheel of Time",
+      "seriesNo": "7"
     },
     {
       "id": "OL7924199W",
@@ -103,7 +113,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396534,
-      "updatedAt": 1796156435417
+      "updatedAt": 1796156834687,
+      "series": "The Wheel of Time",
+      "seriesNo": "4"
     },
     {
       "id": "OL7924099W",
@@ -120,7 +132,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396723,
-      "updatedAt": 1796156417639
+      "updatedAt": 1796156835514,
+      "series": "The Wheel of Time",
+      "seriesNo": "10"
     },
     {
       "id": "OL1946682W",
@@ -154,7 +168,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397059,
-      "updatedAt": 1796156379412
+      "updatedAt": 1796156836817,
+      "series": "The Wheel of Time",
+      "seriesNo": "11"
     },
     {
       "id": "OL7924135W",
@@ -171,7 +187,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397225,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156836818,
+      "series": "The Wheel of Time",
+      "seriesNo": "2"
     },
     {
       "id": "OL1946687W",
@@ -188,7 +206,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397404,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156837470,
+      "series": "The Wheel of Time",
+      "seriesNo": "8"
     },
     {
       "id": "OL7924172W",
@@ -205,7 +225,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397570,
-      "updatedAt": 1796156365671
+      "updatedAt": 1796156838286,
+      "series": "The Wheel of Time",
+      "seriesNo": "5"
     },
     {
       "id": "OL7924207W",
@@ -220,9 +242,11 @@
       "want": false,
       "owned": false,
       "read": true,
-      "updatedAt": 1796156313311,
+      "updatedAt": 1796156838903,
       "readDate": "2026-12-01",
-      "readAt": 1796156147687
+      "readAt": 1796156147687,
+      "series": "The Wheel of Time",
+      "seriesNo": "9"
     },
     {
       "id": "OL7924103W",
@@ -239,7 +263,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397900,
-      "updatedAt": 1796156334685
+      "updatedAt": 1796156839538,
+      "series": "The Wheel of Time",
+      "seriesNo": "1"
     },
     {
       "id": "OL7924208W",
@@ -256,7 +282,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697398074,
-      "updatedAt": 1796156350375
+      "updatedAt": 1796156840137,
+      "series": "The Wheel of Time",
+      "seriesNo": "6"
     },
     {
       "id": "OL16249182W",
@@ -273,7 +301,9 @@
       "read": true,
       "readDate": "2026-11-14",
       "readAt": 1794697176687,
-      "updatedAt": 1796156537702
+      "updatedAt": 1796156840771,
+      "series": "Delfinserien",
+      "seriesNo": "280"
     },
     {
       "id": "OL1379952W",
@@ -307,7 +337,9 @@
       "read": true,
       "readDate": "2026-11-14",
       "readAt": 1794697177091,
-      "updatedAt": 1796156524978
+      "updatedAt": 1796156842073,
+      "series": "Delfinserien",
+      "seriesNo": "279"
     },
     {
       "id": "OL1379953W",
@@ -324,7 +356,9 @@
       "read": true,
       "readDate": "2026-11-14",
       "readAt": 1794697177948,
-      "updatedAt": 1796156512921
+      "updatedAt": 1796156842722,
+      "series": "bk.",
+      "seriesNo": "1"
     }
   ]
 }
