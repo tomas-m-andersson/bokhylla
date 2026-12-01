@@ -221,6 +221,12 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 .vaxla button[aria-pressed="true"] svg{display:block;margin-left:-4px}
 .forklaring{color:var(--mut);font-size:.88rem;margin:10px 0 0}
 
+/* Diskreta rullister i samma varma färger (syns mest på datorn) */
+html,#arkInnehall,.resultat{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 28%,transparent) transparent}
+#arkInnehall::-webkit-scrollbar,.resultat::-webkit-scrollbar{width:10px}
+#arkInnehall::-webkit-scrollbar-track,.resultat::-webkit-scrollbar-track{background:transparent;margin:28px 0}
+#arkInnehall::-webkit-scrollbar-thumb,.resultat::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 28%,transparent);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+
 /* Serier */
 .verktyg{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .vaxelknapp{height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:.92rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
