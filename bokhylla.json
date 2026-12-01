@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:30:10.470Z",
+  "uppdaterad": "2026-12-01T20:30:24.397Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -322,7 +322,9 @@
       "read": true,
       "readDate": "2026-11-14",
       "readAt": 1794697177576,
-      "updatedAt": 1796156518966
+      "updatedAt": 1796157022505,
+      "series": "Utvandrarserien",
+      "seriesNo": "2"
     },
     {
       "id": "OL1379948W",
