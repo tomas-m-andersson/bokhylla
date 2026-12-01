@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:40:55.551Z",
+  "uppdaterad": "2026-12-01T20:41:01.429Z",
   "items": [
     {
       "id": "ISBN-9789170022463",
@@ -67,11 +67,11 @@
       "added": "2026-11-15",
       "addedAt": 1794697391922,
       "want": false,
-      "owned": false,
+      "owned": true,
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396023,
-      "updatedAt": 1796156833364,
+      "updatedAt": 1796157659535,
       "series": "The Wheel of Time",
       "seriesNo": "3"
     },
