@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:19:51.154Z",
+  "uppdaterad": "2026-12-01T20:20:05.153Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -128,7 +128,7 @@
       "title": "New Spring",
       "authors": "Robert Jordan",
       "year": "2004",
-      "cover": 786242,
+      "cover": 14597367,
       "pages": 336,
       "added": "2026-11-15",
       "addedAt": 1794697389504,
@@ -137,7 +137,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396904,
-      "updatedAt": 1796156389265
+      "updatedAt": 1796156403235
     },
     {
       "id": "OL7924194W",
