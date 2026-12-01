@@ -244,6 +244,8 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 .grupp.oppen .pil svg{transform:rotate(180deg)}
 .grupp-innehall{display:none;gap:10px;padding:4px 12px 14px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
 .grupp.oppen .grupp-innehall{display:grid;padding-top:12px}
+.grupp-verktyg{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grupp-verktyg .knapp{height:40px;font-size:.9rem}
 .grupp-innehall .kort{box-shadow:0 1px 0 var(--line),0 4px 12px var(--skugga)}
 .nr{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 6px;border-radius:7px;background:var(--acc);color:var(--accink);font-size:.78rem;font-weight:800;margin-right:6px;vertical-align:2px}
 .seriefalt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
@@ -712,6 +714,27 @@ footer{font-style:italic}
   const numOf = it => { const n = parseFloat(String(it.seriesNo ?? '').replace(',', '.')); return isNaN(n) ? 9999 : n; };
   const bySeriesNo = (a, b) => numOf(a) - numOf(b) || (a.year || '').localeCompare(b.year || '') || (a.title || '').localeCompare(b.title || '', 'sv');
   const ICON_PIL = SVG + '<path d="M6 9l6 6 6-6"/></svg>';
+  // Alla böcker i serien, oavsett flik
+  const seriesBooks = k => live().filter(x => seriesKey(x.series) === k);
+  function groupTools(k) {
+    const all = seriesBooks(k), owned = all.filter(x => x.owned).length;
+    return '<div class="grupp-verktyg">' +
+      (owned < all.length
+        ? '<button type="button" class="knapp main" data-grupp-act="agd">Lägg hela serien i bokhyllan (' + all.length + ')</button>'
+        : '<button type="button" class="knapp" data-grupp-act="ejagd">Ta bort hela serien ur bokhyllan</button>') +
+      '</div>';
+  }
+  function setSeriesOwned(k, on) {
+    const all = seriesBooks(k);
+    let n = 0;
+    for (const it of all) {
+      if (!!it.owned === on) continue;
+      it.owned = on;
+      changed(it); n++;
+    }
+    render();
+    return { n, name: (all[0] && all[0].series) || '' };
+  }
   function groupCard(g) {
     const b = g.books;
     const name = b.find(x => x.series).series;
@@ -728,7 +751,7 @@ footer{font-style:italic}
         '</div>' +
         '<span class="pil">' + ICON_PIL + '</span>' +
       '</button>' +
-      '<div class="grupp-innehall">' + (open ? b.map(x => bookCard(x, true)).join('') : '') + '</div>' +
+      '<div class="grupp-innehall">' + (open ? groupTools(g.group) + b.map(x => bookCard(x, true)).join('') : '') + '</div>' +
     '</article>';
   }
 
@@ -989,6 +1012,20 @@ footer{font-style:italic}
   /* ---------- Klick på kort ---------- */
   listEl.addEventListener('click', e => {
     if (Date.now() - lastSwipe < 400) return;
+    const ga = e.target.closest('[data-grupp-act]');
+    if (ga) {
+      const k = ga.closest('.grupp').dataset.grupp;
+      if (ga.dataset.gruppAct === 'agd') {
+        const r = setSeriesOwned(k, true);
+        toast(r.n === 1 ? '1 bok i ' + r.name + ' lades i bokhyllan' : r.n + ' böcker i ' + r.name + ' lades i bokhyllan');
+      } else {
+        const all = seriesBooks(k);
+        askConfirm('Ta bort ' + all[0].series + ' ur bokhyllan?',
+          'Alla ' + all.length + ' böcker i serien tas bort ur <b>Bibliotek</b>. De finns kvar under Att läsa eller Lästa. Böcker som bara låg i Bibliotek flyttas till Att läsa.',
+          'Ta bort ur bokhyllan', () => { const r = setSeriesOwned(k, false); toast(r.n + ' böcker togs bort ur bokhyllan'); });
+      }
+      return;
+    }
     const gh = e.target.closest('.grupp-huvud');
     if (gh) {
       const k = gh.parentNode.dataset.grupp;
