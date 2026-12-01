@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:21:04.480Z",
+  "uppdaterad": "2026-12-01T20:21:14.488Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -60,7 +60,7 @@
       "title": "The Gathering Storm",
       "authors": "Robert Jordan, Brandon Sanderson",
       "year": "2009",
-      "cover": 14658062,
+      "cover": 15240017,
       "pages": 824,
       "added": "2026-11-15",
       "addedAt": 1794697391597,
@@ -69,7 +69,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396184,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156472551
     },
     {
       "id": "OL7924161W",
