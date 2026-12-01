@@ -1,8 +1,23 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:30:45.988Z",
+  "uppdaterad": "2026-12-01T20:39:58.482Z",
   "items": [
+    {
+      "id": "ISBN-9789170022463",
+      "type": "book",
+      "title": "Between a rock and a hard place.",
+      "authors": "Aron Ralston, Jan Risheden",
+      "year": "2005",
+      "pages": 419,
+      "isbn": "9789170022463",
+      "want": false,
+      "owned": true,
+      "read": false,
+      "added": "2026-12-01",
+      "addedAt": 1796157596493,
+      "updatedAt": 1796157596494
+    },
     {
       "id": "OL15414340W",
       "type": "book",
