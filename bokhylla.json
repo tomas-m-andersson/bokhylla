@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T19:20:45Z",
+  "uppdaterad": "2026-12-01T20:15:51.460Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -220,9 +220,9 @@
       "want": false,
       "owned": false,
       "read": true,
-      "readDate": "2026-11-15",
-      "readAt": 1794697397721,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156149243,
+      "readDate": "2026-12-01",
+      "readAt": 1796156147687
     },
     {
       "id": "OL7924103W",
