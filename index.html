@@ -534,6 +534,7 @@ footer{font-style:italic}
     const m = (e && e.message) || '';
     if (m.startsWith('ol')) return 'Kunde inte nå Open Library just nu. Försök igen om en stund.';
     if (m.startsWith('gb')) return 'Kunde inte nå Google Books just nu. Försök igen om en stund.';
+    if (m.startsWith('libris')) return 'Kunde inte nå Libris just nu. Försök igen om en stund.';
     return 'Något gick fel (' + (m || 'okänt fel') + ').';
   }
   const httpsUrl = u => u ? String(u).replace(/^http:/, 'https:') : null;
@@ -566,28 +567,92 @@ footer{font-style:italic}
     const d = await getJson(OL + '/search.json?q=' + encodeURIComponent(v) + '&lang=sv&limit=15' + OL_FIELDS, 'ol');
     return ((d && d.docs) || []).filter(x => x.key && x.title).map(x => fromOlDoc(x));
   }
-  // Slår upp ett ISBN: först Google Books (bäst på svenska böcker), sedan Open Library
-  async function lookupIsbn(isbn) {
-    let gbErr = null;
-    try {
-      const g = await getJson(GB + '?q=isbn:' + isbn + '&maxResults=1', 'gb');
-      if (g && g.items && g.items.length) {
-        const b = fromGbVolume(g.items[0], isbn);
-        // Finns samma bok hos Open Library? Då används den, så att omslag och id blir samma som vid vanlig sökning
-        try {
-          const o = await getJson(OL + '/search.json?isbn=' + isbn + '&limit=1' + OL_FIELDS, 'ol');
-          if (o && o.docs && o.docs.length) {
-            const ob = fromOlDoc(o.docs[0], isbn);
-            return Object.assign(ob, { cover: ob.cover || null, img: ob.cover ? null : b.img, pages: ob.pages || b.pages, year: ob.year || b.year });
-          }
-        } catch (e) {}
-        return b;
+  // Slår upp ett ISBN hos tre källor samtidigt: Open Library, Google Books och Libris (svenska bibliotekens katalog)
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function gbIsbn(isbn) {
+    const key = LS.get('bokhylla.gbKey', '');
+    const url = GB + '?q=isbn:' + isbn + '&maxResults=1' + (key ? '&key=' + encodeURIComponent(key) : '');
+    for (let i = 0; i < 2; i++) {
+      try {
+        const g = await getJson(url, 'gb');
+        return g && g.items && g.items.length ? fromGbVolume(g.items[0], isbn) : null;
+      } catch (e) {
+        if (i === 0 && /gb:(429|5\d\d)/.test(e.message)) { await sleep(1200); continue; }
+        throw e;
       }
-    } catch (e) { gbErr = e; }
+    }
+    return null;
+  }
+  async function olIsbn(isbn) {
+    // Sökindexet först, sedan bokens egen sida (som ibland finns fast sökningen missar den)
     const o = await getJson(OL + '/search.json?isbn=' + isbn + '&limit=1' + OL_FIELDS, 'ol');
     if (o && o.docs && o.docs.length) return fromOlDoc(o.docs[0], isbn);
-    if (gbErr) throw gbErr;
-    return null;
+    const [ed, data] = await Promise.all([
+      getJson(OL + '/isbn/' + isbn + '.json', 'ol').catch(() => null),
+      getJson(OL + '/api/books?bibkeys=ISBN:' + isbn + '&jscmd=data&format=json', 'ol').catch(() => null)
+    ]);
+    const d = data && data['ISBN:' + isbn];
+    if (!ed && !d) return null;
+    const work = ed && ed.works && ed.works[0] && String(ed.works[0].key).replace('/works/', '');
+    const cover = (ed && ed.covers && ed.covers.find(c => c > 0)) || null;
+    return {
+      id: work || ('ISBN-' + isbn), type: 'book', title: (d && d.title) || (ed && ed.title) || '',
+      year: String((d && d.publish_date) || (ed && ed.publish_date) || '').match(/\d{4}/)?.[0] || '',
+      authors: ((d && d.authors) || []).map(a => a.name).slice(0, 3).join(', '),
+      cover, img: !cover && d && d.cover ? httpsUrl(d.cover.medium || d.cover.large) : null,
+      pages: (d && d.number_of_pages) || (ed && ed.number_of_pages) || null, isbn, src: 'ol'
+    };
+  }
+  // Libris svarar i JSON-LD; letar fram titel, författare, år och sidantal var de än ligger
+  function deepFind(obj, test, depth = 0) {
+    if (!obj || typeof obj !== 'object' || depth > 8) return undefined;
+    for (const [k, v] of Object.entries(obj)) { const r = test(k, v); if (r !== undefined) return r; }
+    for (const v of Object.values(obj)) { const r = deepFind(v, test, depth + 1); if (r !== undefined) return r; }
+    return undefined;
+  }
+  const first = v => Array.isArray(v) ? v[0] : v;
+  async function librisIsbn(isbn) {
+    const j = await getJson('https://libris.kb.se/find.jsonld?identifiedBy.value=' + isbn + '&_limit=3', 'libris');
+    const it = j && first(j.items);
+    if (!it) return null;
+    const title = deepFind(it, (k, v) => k === 'mainTitle' && typeof first(v) === 'string' ? first(v) : undefined);
+    if (!title) return null;
+    const sub = deepFind(it, (k, v) => k === 'subtitle' && typeof first(v) === 'string' ? first(v) : undefined);
+    let authors = '';
+    const contrib = deepFind(it, (k, v) => k === 'contribution' && Array.isArray(v) ? v : undefined) || [];
+    const names = contrib.map(c => c && c.agent && [first(c.agent.givenName), first(c.agent.familyName)].filter(Boolean).join(' ')).filter(Boolean);
+    if (names.length) authors = names.slice(0, 3).join(', ');
+    else { const rs = deepFind(it, (k, v) => k === 'responsibilityStatement' ? String(first(v)) : undefined); if (rs) authors = rs.replace(/^.*?:\s*/, '').split(/[;/]/)[0].trim(); }
+    const year = String(deepFind(it, (k, v) => k === 'year' ? String(first(v)) : undefined) || '').match(/\d{4}/)?.[0] || '';
+    const ext = String(deepFind(it, (k, v) => k === 'extent' ? JSON.stringify(v) : undefined) || '');
+    const pm = ext.match(/(\d{2,4})\s*(?:s\b|sidor|pages|p\b)/i);
+    return { id: 'ISBN-' + isbn, type: 'book', title: title + (sub ? ': ' + sub : ''), authors, year, pages: pm ? +pm[1] : null, isbn, src: 'libris' };
+  }
+  async function lookupIsbn(isbn) {
+    const settle = p => p.then(v => ({ v }), e => ({ e }));
+    const [gb, ol, li] = await Promise.all([settle(gbIsbn(isbn)), settle(olIsbn(isbn)), settle(librisIsbn(isbn))]);
+    const g = gb.v, o = ol.v, l = li.v;
+    // Open Library-boken används helst (samma id och omslag som vid vanlig sökning), och luckor fylls från de andra
+    let b = (o && !String(o.id).startsWith('ISBN-')) ? o : (g || o || l);
+    if (!b) {
+      const errs = [gb.e, ol.e, li.e].filter(Boolean);
+      if (errs.length === 3) throw errs[0];
+      const err = new Error('notfound'); err.failed = [gb.e && 'Google Books', ol.e && 'Open Library', li.e && 'Libris'].filter(Boolean); throw err;
+    }
+    b = Object.assign({}, b);
+    for (const x of [g, l, o]) {
+      if (!x || x === b) continue;
+      if (!b.title && x.title) b.title = x.title;
+      if (!b.authors && x.authors) b.authors = x.authors;
+      if (!b.year && x.year) b.year = x.year;
+      if (!b.pages && x.pages) b.pages = x.pages;
+      if (!b.cover && !b.img && (x.cover || x.img)) { b.cover = x.cover || null; b.img = x.cover ? null : x.img; }
+    }
+    // ISBN-numret gäller just din utgåva, så titeln från Libris eller Google Books (t.ex. den svenska) går före Open Librarys originaltitel
+    const edTitle = (l && l.title) || (g && g.title);
+    if (edTitle) b.title = edTitle;
+    b.isbn = isbn;
+    return b;
   }
 
   /* ---------- ISBN ---------- */
@@ -694,7 +759,7 @@ footer{font-style:italic}
       const k = keyOf(it);
       if (it.series || it.seriesNone || checked[k]) continue;
       let res = seriesFromTitle(it.title);
-      if (!res && !String(it.id).startsWith('GB-')) {
+      if (!res && !/^(GB|ISBN)-/.test(String(it.id))) {
         try {
           const ed = await getJson(OL + '/works/' + encodeURIComponent(it.id) + '/editions.json?limit=50', 'ol');
           const counts = new Map();
@@ -991,6 +1056,14 @@ footer{font-style:italic}
       const v = await getJson(GB + '/' + encodeURIComponent(it.id.slice(3)), 'gb');
       const i = (v && v.volumeInfo) || {};
       n = { description: cleanDesc(i.description), subjects: (i.categories || []).slice(0, 6), lang: i.language || '' };
+    } else if (String(it.id).startsWith('ISBN-')) {
+      // Bok som bara finns hos Libris eller som lagts in för hand: försök hämta en beskrivning via ISBN
+      n = { description: '', subjects: [], lang: '' };
+      try {
+        const g = await getJson(GB + '?q=isbn:' + encodeURIComponent(it.isbn || it.id.slice(5)) + '&maxResults=1', 'gb');
+        const i = (g && g.items && g.items[0] && g.items[0].volumeInfo) || {};
+        n = { description: cleanDesc(i.description), subjects: (i.categories || []).slice(0, 6), lang: i.language || '' };
+      } catch (e) {}
     } else {
       const w = await getJson(OL + '/works/' + encodeURIComponent(it.id) + '.json', 'ol');
       n = {
@@ -1040,7 +1113,7 @@ footer{font-style:italic}
     if (n) {
       h += '<div class="sek"><h3>Om boken</h3>' +
         (n.description ? '<p class="beskrivning" style="white-space:pre-line">' + esc(n.description) + '</p>' +
-          (n.lang && n.lang !== 'sv' || !n.lang ? '<p class="liten" style="margin:8px 0 0">Beskrivningen kommer från ' + (String(it.id).startsWith('GB-') ? 'Google Books' : 'Open Library') + ' och kan vara på engelska.</p>' : '')
+          (n.lang && n.lang !== 'sv' || !n.lang ? '<p class="liten" style="margin:8px 0 0">Beskrivningen kommer från ' + (/^(GB|ISBN)-/.test(String(it.id)) ? 'Google Books' : 'Open Library') + ' och kan vara på engelska.</p>' : '')
           : '<p class="beskrivning liten">Det finns ingen beskrivning av den här boken.</p>') +
         (n.subjects.length ? '<div class="meta" style="margin:12px 0 0">' + n.subjects.map(x => '<span class="pill">' + esc(x) + '</span>').join('') + '</div>' : '') +
         '</div>';
@@ -1054,7 +1127,9 @@ footer{font-style:italic}
       '<p class="provtyp">Köp</p><div class="lankar">' + L('bokus.com', 'Bokus') + L('adlibris.com/se', 'Adlibris') + '</div>' +
       '<p class="provtyp">Låna</p><div class="lankar">' + L('libris.kb.se', 'Biblioteken (Libris)') + '</div>' +
       '</div>';
-    const moreUrl = String(it.id).startsWith('GB-') ? 'https://books.google.com/books?id=' + encodeURIComponent(it.id.slice(3)) : OL + '/works/' + encodeURIComponent(it.id);
+    const moreUrl = String(it.id).startsWith('GB-') ? 'https://books.google.com/books?id=' + encodeURIComponent(it.id.slice(3))
+      : String(it.id).startsWith('ISBN-') ? 'https://libris.kb.se/hitlist?q=linkisxn:' + encodeURIComponent(it.isbn || it.id.slice(5))
+      : OL + '/works/' + encodeURIComponent(it.id);
     h += '<div class="atgarder">';
     h += '<a class="knapp" href="' + esc(moreUrl) + '" target="_blank" rel="noopener">Mer om boken</a>';
     h += '<button type="button" class="knapp farlig" data-act="remove">Ta bort</button>';
@@ -1080,7 +1155,7 @@ footer{font-style:italic}
     if (it.cover) addOl(it.cover); else if (it.img) addGb(it.img);   // nuvarande omslag först
     const title = String(it.title || '').split(/[(:]/)[0].trim();
     const author = (it.authors || '').split(',')[0].trim();
-    let workId = String(it.id).startsWith('GB-') ? null : it.id;
+    let workId = /^(GB|ISBN)-/.test(String(it.id)) ? null : it.id;
     const jobs = [];
     jobs.push((async () => {
       if (!workId && title) {
@@ -1323,11 +1398,32 @@ footer{font-style:italic}
     try { b = await lookupIsbn(isbn); } catch (e) { err = e; }
     if (ark.hidden) return;
     if (!b) {
+      const nf = err && err.message === 'notfound';
+      const why = !err ? '' : nf
+        ? 'Ingen av källorna känner till ISBN <b>' + esc(isbn) + '</b>.' + (err.failed && err.failed.length ? ' (' + esc(err.failed.join(' och ')) + ' svarade inte just nu.)' : '')
+        : 'Kunde inte nå någon av bokkällorna just nu. Kontrollera uppkopplingen och försök igen.';
       arkInnehall.innerHTML = '<div class="ark-body utanbild"><h2 class="rubrik">Hittade inte boken</h2>' +
-        '<div class="sek"><p class="beskrivning">' + (err ? esc(errText(err)) : 'Varken Google Books eller Open Library känner till ISBN <b>' + esc(isbn) + '</b>.') + '</p>' +
-        '<p class="liten" style="margin:8px 0 0">Prova att söka på titeln i sökrutan i stället.</p></div>' +
-        '<div class="atgarder"><button type="button" class="knapp main" id="skannaIgen">' + ICON_SKANNA + 'Skanna en annan bok</button></div></div>';
+        '<div class="sek"><p class="beskrivning">' + why + '</p>' +
+        '<p class="liten" style="margin:8px 0 0">Du kan söka på titeln i sökrutan, eller skriva in boken själv här nedanför.</p></div>' +
+        '<div class="sek"><h3>Lägg till boken själv</h3>' +
+          '<div class="seriefalt"><input class="namn" id="egenTitel" type="text" placeholder="Titel" autocomplete="off"></div>' +
+          '<div class="seriefalt"><input class="namn" id="egenForf" type="text" placeholder="Författare" autocomplete="off"></div>' +
+          '<p class="liten" style="margin:8px 0 0">ISBN ' + esc(isbn) + ' sparas på boken.</p>' +
+          '<div class="atgarder" style="margin-top:10px">' +
+            '<button type="button" class="knapp main" data-egen="agd">Lägg i bibliotek</button>' +
+            '<button type="button" class="knapp" data-egen="vill">Lägg i Att läsa</button></div></div>' +
+        '<div class="atgarder"><button type="button" class="knapp" id="forsokIgen">Försök igen</button>' +
+        '<button type="button" class="knapp" id="skannaIgen">' + ICON_SKANNA + 'Skanna en annan bok</button></div></div>';
       $('#skannaIgen').addEventListener('click', () => openScanner());
+      $('#forsokIgen').addEventListener('click', () => showLookup(isbn));
+      arkInnehall.querySelectorAll('[data-egen]').forEach(btn => btn.addEventListener('click', () => {
+        const title = $('#egenTitel').value.trim();
+        if (!title) { toast('Skriv bokens titel först'); return; }
+        const list = btn.dataset.egen;
+        const { it } = addBook({ id: 'ISBN-' + isbn, type: 'book', title, authors: $('#egenForf').value.trim(), isbn }, list);
+        toast('Tillagd i ' + TABNAMN[list] + ': ' + it.title);
+        closeSheet(); if (tab !== list) setTab(list);
+      }));
       return;
     }
     const ex = findSame(b);
