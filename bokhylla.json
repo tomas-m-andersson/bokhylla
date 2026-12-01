@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:20:51.462Z",
+  "uppdaterad": "2026-12-01T20:21:04.480Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -77,7 +77,7 @@
       "title": "A Crown of Swords (The Wheel of Time, Book 7)",
       "authors": "Robert Jordan",
       "year": "1996",
-      "cover": 13229967,
+      "cover": 1318390,
       "pages": 771,
       "added": "2026-11-15",
       "addedAt": 1794697391257,
@@ -86,7 +86,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396367,
-      "updatedAt": 1796156449538
+      "updatedAt": 1796156462518
     },
     {
       "id": "OL7924199W",
