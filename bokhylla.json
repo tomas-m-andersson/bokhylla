@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:27:24.590Z",
+  "uppdaterad": "2026-12-01T20:27:39.190Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -151,7 +151,9 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396904,
-      "updatedAt": 1796156403235
+      "updatedAt": 1796156857315,
+      "series": "The Wheel of Time",
+      "seriesNo": ""
     },
     {
       "id": "OL7924194W",
