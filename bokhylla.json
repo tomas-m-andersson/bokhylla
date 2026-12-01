@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:19:27.585Z",
+  "uppdaterad": "2026-12-01T20:19:41.321Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -145,7 +145,7 @@
       "title": "Knife of Dreams",
       "authors": "Robert Jordan",
       "year": "2005",
-      "cover": 871816,
+      "cover": 183300,
       "pages": 832,
       "added": "2026-11-15",
       "addedAt": 1794697389142,
@@ -154,7 +154,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697397059,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156379412
     },
     {
       "id": "OL7924135W",
