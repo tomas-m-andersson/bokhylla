@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:21:14.488Z",
+  "uppdaterad": "2026-12-01T20:21:24.952Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -43,7 +43,7 @@
       "title": "The Dragon Reborn",
       "authors": "Robert Jordan",
       "year": "1991",
-      "cover": 603239,
+      "cover": 182360,
       "pages": 670,
       "added": "2026-11-15",
       "addedAt": 1794697391922,
@@ -52,7 +52,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396023,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156482942
     },
     {
       "id": "OL1946681W",
