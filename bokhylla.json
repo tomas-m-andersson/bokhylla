@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:20:05.153Z",
+  "uppdaterad": "2026-12-01T20:20:19.605Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -111,7 +111,7 @@
       "title": "Crossroads of Twilight",
       "authors": "Robert Jordan",
       "year": "1995",
-      "cover": 604208,
+      "cover": 15266698,
       "pages": 704,
       "added": "2026-11-15",
       "addedAt": 1794697389812,
@@ -120,7 +120,7 @@
       "read": true,
       "readDate": "2026-11-15",
       "readAt": 1794697396723,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156417639
     },
     {
       "id": "OL1946682W",
