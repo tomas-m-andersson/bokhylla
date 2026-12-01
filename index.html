@@ -221,6 +221,41 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 .vaxla button[aria-pressed="true"] svg{display:block;margin-left:-4px}
 .forklaring{color:var(--mut);font-size:.88rem;margin:10px 0 0}
 
+/* Serier */
+.verktyg{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vaxelknapp{height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:.92rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.vaxelknapp svg{width:16px;height:16px;display:none}
+.vaxelknapp[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.vaxelknapp[aria-pressed="true"] svg{display:block;margin-left:-3px}
+.grupp{background:var(--card);border-radius:16px;box-shadow:0 1px 0 var(--line),0 8px 22px var(--skugga);overflow:hidden}
+.grupp-huvud{display:flex;gap:16px;align-items:center;padding:14px;cursor:pointer;width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit}
+.stapel{position:relative;width:104px;height:117px;flex:none}
+.stapel img,.stapel .ph{position:absolute;top:0;width:78px;height:117px;object-fit:cover;border-radius:3px 9px 9px 3px;background:var(--bg);
+  box-shadow:inset 3px 0 0 rgba(0,0,0,.08),0 2px 3px rgba(60,35,15,.18),0 8px 18px rgba(60,35,15,.14)}
+.stapel .ph{display:grid;place-items:center;color:var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),color-mix(in srgb,var(--c-soon) 18%,var(--card)))}
+.stapel .ph svg{width:26px;height:26px}
+.stapel > :nth-child(1){left:26px;transform:rotate(5deg);z-index:1;filter:brightness(.92)}
+.stapel > :nth-child(2){left:13px;transform:rotate(2deg);z-index:2;filter:brightness(.96)}
+.stapel > :nth-child(3){left:0;z-index:3}
+.grupp-huvud h3{margin:0;font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.25}
+.pil{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:var(--mut);margin-left:auto}
+.pil svg{width:20px;height:20px}
+@media (prefers-reduced-motion:no-preference){.pil svg{transition:transform .2s}}
+.grupp.oppen .pil svg{transform:rotate(180deg)}
+.grupp-innehall{display:none;gap:10px;padding:4px 12px 14px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.grupp.oppen .grupp-innehall{display:grid;padding-top:12px}
+.grupp-innehall .kort{box-shadow:0 1px 0 var(--line),0 4px 12px var(--skugga)}
+.nr{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 6px;border-radius:7px;background:var(--acc);color:var(--accink);font-size:.78rem;font-weight:800;margin-right:6px;vertical-align:2px}
+.seriefalt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.seriefalt input{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 14px;outline:none;min-width:0}
+.seriefalt input:focus{border-color:var(--acc)}
+.seriefalt .namn{flex:1 1 200px}
+.seriefalt .nummer{width:90px;flex:none}
+@media (min-width: 900px){
+  .grupp.oppen{grid-column:1 / -1}
+  .grupp.oppen .grupp-innehall{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;padding:14px}
+}
+
 /* Byt omslag */
 .omslagknapp{margin-top:12px;height:38px;padding:0 14px;font-size:.88rem}
 .omslagval{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px}
@@ -374,6 +409,7 @@ footer{font-style:italic}
       <option value="title">Titel A–Ö</option>
       <option value="author">Författare A–Ö</option>
     </select>
+    <button type="button" id="btnGruppera" class="vaxelknapp" aria-pressed="true"></button>
   </div>
   </div>
 
@@ -581,7 +617,8 @@ footer{font-style:italic}
   }
 
   /* ---------- Rita listan ---------- */
-  function bookCard(it) {
+  const showTitle = it => seriesFromTitle(it.title) ? String(it.title).replace(/\s*\([^()]*\)\s*$/, '') : (it.title || '');
+  function bookCard(it, inGroup) {
     const cover = coverUrl(it, 'M');
     const cls = tab === 'last' ? 'last' : tab === 'agd' ? 'agd' : 'vill';
     const chips = [];
@@ -593,12 +630,98 @@ footer{font-style:italic}
       (cover ? '<img class="poster" loading="lazy" alt="" src="' + esc(cover) + '">' : '<div class="poster ph">' + ICON_BOK + '</div>') +
       '<div class="info">' +
         '<div class="typ">Bok' + (it.year ? ' · ' + esc(it.year) : '') + '</div>' +
-        '<h3>' + esc(it.title) + '</h3>' +
+        '<h3>' + (inGroup && it.seriesNo != null && it.seriesNo !== '' ? '<span class="nr">' + esc(it.seriesNo) + '</span>' : '') + esc(showTitle(it)) + '</h3>' +
         (it.authors ? '<div class="liten">' + esc(it.authors) + '</div>' : '') +
+        (!inGroup && it.series ? '<div class="liten">' + esc(it.series) + (it.seriesNo != null && it.seriesNo !== '' ? ' #' + esc(it.seriesNo) : '') + '</div>' : '') +
         '<div class="chips">' + chips.map(c => '<span class="badge">' + esc(c) + '</span>').join('') + '</div>' +
       '</div>' +
       '<button type="button" class="bock' + (it.read ? ' pa' : '') + '" data-read aria-label="' + (it.read ? 'Markera som oläst' : 'Markera som läst') + '">' + ICON_CHECK + '</button>' +
     '</article>';
+  }
+
+  /* ---------- Serier ---------- */
+  const K_GRUPP = 'bokhylla.gruppera', K_SKOLL = 'bokhylla.serieKoll';
+  let groupSeries = LS.get(K_GRUPP, true);
+  const openGroups = new Set();
+  const seriesKey = s => String(s || '').toLowerCase().replace(/^(the|den|det|de)\s+/, '').replace(/[^a-zåäöéü0-9]+/g, ' ').trim();
+  const numOf = it => { const n = parseFloat(String(it.seriesNo ?? '').replace(',', '.')); return isNaN(n) ? 9999 : n; };
+  const bySeriesNo = (a, b) => numOf(a) - numOf(b) || (a.year || '').localeCompare(b.year || '') || (a.title || '').localeCompare(b.title || '', 'sv');
+  const ICON_PIL = SVG + '<path d="M6 9l6 6 6-6"/></svg>';
+  function groupCard(g) {
+    const b = g.books;
+    const name = b.find(x => x.series).series;
+    const authors = [...new Set(b.map(x => (x.authors || '').split(',')[0].trim()).filter(Boolean))].slice(0, 2).join(', ');
+    const covers = b.slice(0, 3).reverse();
+    const lasta = b.filter(x => x.read).length;
+    const open = openGroups.has(g.group);
+    return '<article class="grupp' + (open ? ' oppen' : '') + '" data-grupp="' + esc(g.group) + '">' +
+      '<button type="button" class="grupp-huvud" aria-expanded="' + open + '">' +
+        '<div class="stapel">' + (covers.length < 3 ? '<span></span>'.repeat(3 - covers.length) : '') + covers.map(x => { const c = coverUrl(x, 'M'); return c ? '<img alt="" loading="lazy" src="' + esc(c) + '">' : '<div class="ph">' + ICON_BOK + '</div>'; }).join('') + '</div>' +
+        '<div class="info"><div class="typ">Serie · ' + b.length + ' böcker</div><h3>' + esc(name) + '</h3>' +
+          (authors ? '<div class="liten">' + esc(authors) + '</div>' : '') +
+          (tab !== 'last' ? '<div class="chips"><span class="badge">' + lasta + ' av ' + b.length + ' lästa</span></div>' : '') +
+        '</div>' +
+        '<span class="pil">' + ICON_PIL + '</span>' +
+      '</button>' +
+      '<div class="grupp-innehall">' + (open ? b.map(x => bookCard(x, true)).join('') : '') + '</div>' +
+    '</article>';
+  }
+
+  // Tolkar seriens namn och nummer ur text som "The Wheel of Time ; bk. 7" eller "(Utvandrarserien, del 2)"
+  function parseSeries(str) {
+    if (!str) return null;
+    let t = String(str).replace(/\s+/g, ' ').trim();
+    const m = t.match(/^(.*?)(?:\s*[;,:#(\-–]+\s*|\s+)(?:(?:bk|book|bok|del|vol|volume|nr|no|part)\.?\s*)?(\d+(?:[.,]\d+)?)\)?\s*$/i);
+    let name = m ? m[1] : t, no = m ? m[2].replace(',', '.') : '';
+    name = name.replace(/[\s;,:#(\-–]+$/, '').replace(/\b(series|serien|trilogy|trilogin)\b\.?$/i, m2 => m2).trim();
+    if (!name || name.length < 3 || name.length > 60 || /^\d+$/.test(name)) return null;
+    return { name, no };
+  }
+  function seriesFromTitle(title) {
+    const m = String(title || '').match(/\(([^()]+?)\)\s*$/);
+    if (!m) return null;
+    const p = parseSeries(m[1]);
+    return p && p.no ? p : null;
+  }
+  // Letar i bakgrunden upp serier för böcker som inte har någon än
+  let seriesBusy = false;
+  async function findSeries() {
+    if (seriesBusy) return;
+    seriesBusy = true;
+    const checked = LS.get(K_SKOLL, {});
+    let found = 0;
+    for (const it of live().slice()) {
+      const k = keyOf(it);
+      if (it.series || it.seriesNone || checked[k]) continue;
+      let res = seriesFromTitle(it.title);
+      if (!res && !String(it.id).startsWith('GB-')) {
+        try {
+          const ed = await getJson(OL + '/works/' + encodeURIComponent(it.id) + '/editions.json?limit=50', 'ol');
+          const counts = new Map();
+          for (const e of (ed && ed.entries) || []) for (const sr of e.series || []) {
+            const p = parseSeries(sr); if (!p || !p.no) continue;   // bara serier med nummer, inte förlagsserier som "Tor fantasy"
+            const ck = seriesKey(p.name);
+            const c = counts.get(ck) || { n: 0, name: p.name, nos: new Map() };
+            c.n++; if (p.no) c.nos.set(p.no, (c.nos.get(p.no) || 0) + 1);
+            counts.set(ck, c);
+          }
+          const best = [...counts.values()].sort((a, b) => b.n - a.n)[0];
+          if (best) res = { name: best.name, no: [...best.nos.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || '' };
+        } catch (e) { if (String(e.message).includes('network')) break; }
+        await new Promise(r => setTimeout(r, 350));
+      }
+      checked[k] = 1; LS.set(K_SKOLL, checked);
+      if (res && !it.series && !it.seriesNone) {
+        // Samma serie skrivs likadant som en serie som redan finns
+        const same = live().find(x => x.series && seriesKey(x.series) === seriesKey(res.name));
+        it.series = same ? same.series : res.name;
+        if (res.no) it.seriesNo = res.no;
+        changed(it); found++;
+        render();
+      }
+    }
+    seriesBusy = false;
+    if (found) toast(found === 1 ? 'Hittade serien för en bok' : 'Hittade serier för ' + found + ' böcker');
   }
 
   function render() {
@@ -616,15 +739,31 @@ footer{font-style:italic}
     else if (sortBy === 'title') arr.sort((a, b) => tl(a).localeCompare(tl(b), 'sv'));
     else if (tab === 'last') arr.sort((a, b) => (b.readAt || b.addedAt || 0) - (a.readAt || a.addedAt || 0));
     else arr.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    // Gruppera böcker i samma serie (bara om det finns minst två i fliken)
+    let entries = arr;
+    if (groupSeries) {
+      const groups = new Map();
+      for (const it of arr) { const k = seriesKey(it.series); if (k) { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it); } }
+      const placed = new Set();
+      entries = [];
+      for (const it of arr) {
+        const k = seriesKey(it.series), g = k && groups.get(k);
+        if (g && g.length > 1) {
+          if (!placed.has(k)) { placed.add(k); entries.push({ group: k, books: g.slice().sort(bySeriesNo) }); }
+        } else entries.push(it);
+      }
+    }
+    $('#btnGruppera').innerHTML = ICON_CHECK + 'Gruppera serier';
+    $('#btnGruppera').setAttribute('aria-pressed', String(groupSeries));
     // Sidindelning
-    const total = arr.length;
+    const total = entries.length;
     const pages = perPage > 0 ? Math.max(1, Math.ceil(total / perPage)) : 1;
     lastPages = pages;
     if (page > pages) page = pages;
     if (page < 1) page = 1;
     const start = perPage > 0 ? (page - 1) * perPage : 0;
-    const shown = perPage > 0 ? arr.slice(start, start + perPage) : arr;
-    $('#lista').innerHTML = shown.map(bookCard).join('');
+    const shown = perPage > 0 ? entries.slice(start, start + perPage) : entries;
+    $('#lista').innerHTML = shown.map(e => e.group ? groupCard(e) : bookCard(e)).join('');
     const sidor = $('#sidor');
     sidor.hidden = pages <= 1;
     if (pages > 1) {
@@ -668,6 +807,7 @@ footer{font-style:italic}
     delete it.src;
     changed(it);
     render();
+    setTimeout(findSeries, 2000);
     return { it, already: wasLive };
   }
 
@@ -779,9 +919,18 @@ footer{font-style:italic}
   listEl.addEventListener('touchend', endSwipe);
   listEl.addEventListener('touchcancel', endSwipe);
 
+  $('#btnGruppera').addEventListener('click', () => { groupSeries = !groupSeries; LS.set(K_GRUPP, groupSeries); page = 1; render(); });
+
   /* ---------- Klick på kort ---------- */
   listEl.addEventListener('click', e => {
     if (Date.now() - lastSwipe < 400) return;
+    const gh = e.target.closest('.grupp-huvud');
+    if (gh) {
+      const k = gh.parentNode.dataset.grupp;
+      if (openGroups.has(k)) openGroups.delete(k); else openGroups.add(k);
+      render();
+      return;
+    }
     const c = e.target.closest('.kort');
     if (!c) return;
     const it = items.find(i => keyOf(i) === c.dataset.key);
@@ -869,7 +1018,7 @@ footer{font-style:italic}
     const stText = it.read ? 'Läst ' + (it.readDate || '') : it.want ? 'Vill läsa' : 'Står i bokhyllan';
     let h = '<div class="ark-body utanbild">';
     h += '<div class="bokhuvud">' + (cover ? '<img alt="" src="' + esc(cover) + '">' : '<div class="ph">' + ICON_BOK + '</div>') +
-      '<div><h2 class="rubrik">' + esc(it.title) + '</h2>' +
+      '<div><h2 class="rubrik">' + esc(showTitle(it)) + '</h2>' +
       (it.authors ? '<p class="forfattare">' + esc(it.authors) + '</p>' : '') +
       '<div class="meta">' + pills.join('') + '</div>' +
       '<button type="button" class="knapp omslagknapp" data-act="omslag">Byt omslag</button></div></div>';
@@ -880,6 +1029,14 @@ footer{font-style:italic}
       '<button type="button" data-lista="owned" aria-pressed="' + !!it.owned + '">' + ICON_CHECK + 'Bibliotek</button>' +
       '<button type="button" data-lista="read" aria-pressed="' + !!it.read + '">' + ICON_CHECK + 'Läst</button>' +
       '</div><p class="forklaring">Bibliotek betyder att boken står i din bokhylla. En bok kan ligga i flera listor samtidigt.</p></div>';
+    const names = [...new Map(live().filter(x => x.series).map(x => [seriesKey(x.series), x.series])).values()].sort((a, b) => a.localeCompare(b, 'sv'));
+    h += '<div class="sek"><h3>Serie</h3>' +
+      '<p class="liten" style="margin:0">' + (it.series ? 'Boken grupperas tillsammans med andra böcker i samma serie.' : 'Skriv seriens namn om boken ingår i en serie, så grupperas den med de andra delarna.') + '</p>' +
+      '<div class="seriefalt"><input class="namn" id="serieNamn" type="text" list="serieLista" autocomplete="off" placeholder="Seriens namn" value="' + esc(it.series || '') + '">' +
+      '<input class="nummer" id="serieNr" type="text" inputmode="decimal" autocomplete="off" placeholder="Del nr" value="' + esc(it.seriesNo ?? '') + '">' +
+      '<datalist id="serieLista">' + names.map(n => '<option value="' + esc(n) + '">').join('') + '</datalist></div>' +
+      '<div class="atgarder" style="margin-top:10px"><button type="button" class="knapp main" data-act="serie">Spara serie</button>' +
+      (it.series ? '<button type="button" class="knapp" data-act="ingenserie">Ingår inte i en serie</button>' : '') + '</div></div>';
     if (n) {
       h += '<div class="sek"><h3>Om boken</h3>' +
         (n.description ? '<p class="beskrivning" style="white-space:pre-line">' + esc(n.description) + '</p>' +
@@ -992,6 +1149,23 @@ footer{font-style:italic}
 
   function bindDetail(it) {
     arkInnehall.querySelector('[data-act="omslag"]').addEventListener('click', () => openCoverPicker(it));
+    const reopen = () => { const c = cache[keyOf(it)]; const y = arkInnehall.scrollTop; arkInnehall.innerHTML = detailHtml(it, c && c.d); bindDetail(it); arkInnehall.scrollTop = y; };
+    arkInnehall.querySelector('[data-act="serie"]').addEventListener('click', () => {
+      const name = $('#serieNamn').value.trim(), no = $('#serieNr').value.trim().replace(',', '.');
+      if (no && isNaN(parseFloat(no))) { toast('Del nr ska vara en siffra, till exempel 3'); return; }
+      if (name) {
+        const same = live().find(x => x !== it && x.series && seriesKey(x.series) === seriesKey(name));
+        it.series = same ? same.series : name; it.seriesNo = no; delete it.seriesNone;
+        toast('Sparad i serien ' + it.series);
+      } else { delete it.series; delete it.seriesNo; it.seriesNone = true; toast('Boken ingår inte i någon serie'); }
+      changed(it); render(); reopen();
+    });
+    const none = arkInnehall.querySelector('[data-act="ingenserie"]');
+    if (none) none.addEventListener('click', () => {
+      delete it.series; delete it.seriesNo; it.seriesNone = true;
+      changed(it); render(); reopen();
+      toast('Boken ingår inte i någon serie');
+    });
     arkInnehall.querySelectorAll('[data-lista]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.lista;
       if (k === 'read') {
@@ -1445,6 +1619,7 @@ footer{font-style:italic}
 
   /* ---------- Start ---------- */
   render();
+  setTimeout(findSeries, 4000);
   setSync(sync.status);
   runSync();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); runSync(); } });
