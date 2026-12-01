@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e8f2fb">
+<meta name="theme-color" content="#f5ede1">
 <title>Min bokhylla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-maskable-512.png">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-/* Färger och typsnitt som i Mat-appen */
-:root{--bg:#e8f2fb;--card:#ffffff;--ink:#1a2433;--mut:#5a6b80;--line:#cfdcea;--acc:#2563d6;--accink:#ffffff;--helg:#ffd84d;--helgink:#3a2c00;--danger:#b4232a;
-  --c-soon:#f08a24;--c-avail:#2f9e5b;--c-rent:#1f8fd1;--c-seen:#6e56cf;--c-out:#8fa3b8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a28;--card:#1a2638;--ink:#eaf1fb;--mut:#9fb1c8;--line:#2b3b52;--acc:#7aa8ff;--accink:#0a1a38;--helg:#e0b92f;--helgink:#241b00;--danger:#ff8a8f;--c-out:#5d7290}}
-:root[data-theme="dark"]{--bg:#101a28;--card:#1a2638;--ink:#eaf1fb;--mut:#9fb1c8;--line:#2b3b52;--acc:#7aa8ff;--accink:#0a1a38;--helg:#e0b92f;--helgink:#241b00;--danger:#ff8a8f;--c-out:#5d7290}
+/* Varmt och lugnt: papper, läder och lampsken */
+:root{--bg:#f5ede1;--card:#fffaf3;--ink:#3a2e25;--mut:#8a7462;--line:#e7d9c5;--acc:#9a5a3c;--accink:#fffaf3;--helg:#e9b45a;--helgink:#3a2e25;--danger:#b0402f;
+  --c-soon:#c98b3e;--c-avail:#6f8560;--c-rent:#9a5a3c;--c-seen:#6f8560;--c-out:#c9b8a3;
+  --skugga:rgba(92,60,30,.10);--slojan:rgba(45,30,18,.48);--pappersglans:rgba(255,236,205,.7);
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1713;--card:#272019;--ink:#f2e8da;--mut:#b8a58f;--line:#3a3027;--acc:#dc9a6a;--accink:#1c1713;--helg:#e3b260;--helgink:#1c1713;--danger:#f08a7c;--c-soon:#e0aa5e;--c-avail:#9fb58c;--c-rent:#dc9a6a;--c-seen:#9fb58c;--c-out:#6e5f50;--skugga:rgba(0,0,0,.35);--slojan:rgba(12,8,5,.62);--pappersglans:rgba(255,200,140,.05)}}
+:root[data-theme="dark"]{--bg:#1c1713;--card:#272019;--ink:#f2e8da;--mut:#b8a58f;--line:#3a3027;--acc:#dc9a6a;--accink:#1c1713;--helg:#e3b260;--helgink:#1c1713;--danger:#f08a7c;--c-soon:#e0aa5e;--c-avail:#9fb58c;--c-rent:#dc9a6a;--c-seen:#9fb58c;--c-out:#6e5f50;--skugga:rgba(0,0,0,.35);--slojan:rgba(12,8,5,.62);--pappersglans:rgba(255,200,140,.05)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
@@ -143,7 +148,7 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 /* Detaljvy (glider upp nerifrån) */
 .ark{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 .ark[hidden]{display:none}
-.ark-bg{position:absolute;inset:0;background:rgba(10,20,35,.55)}
+.ark-bg{position:absolute;inset:0;background:var(--slojan)}
 .ark-panel{position:relative;background:var(--bg);width:100%;max-width:640px;max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:28px 28px 0 0}
 /* Bara innehållet scrollar – stäng-knappen ligger alltid kvar överst */
 #arkInnehall{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
@@ -179,7 +184,7 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
 /* Bekräftelseruta (som i Mat-appen) */
 .fraga{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px}
 .fraga[hidden]{display:none}
-.fraga-bg{position:absolute;inset:0;background:rgba(10,20,35,.55)}
+.fraga-bg{position:absolute;inset:0;background:var(--slojan)}
 .fraga-ruta{position:relative;background:var(--card);border-radius:28px;padding:28px 22px 20px;width:min(90vw,380px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:no-preference){.fraga-ruta{animation:fragaIn .18s ease-out}}
 @keyframes fragaIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
@@ -252,7 +257,7 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
   .kort h3{font-size:1.15rem}
   @media (hover: hover) {
     .kort{transition:transform .15s,box-shadow .15s}
-    .kort:hover{transform:translateY(-3px);box-shadow:inset 8px 0 0 var(--dc),0 2px 0 var(--line),0 12px 28px rgba(10,20,35,.14)}
+    .kort:hover{transform:translateY(-3px);box-shadow:inset 8px 0 0 var(--dc),0 2px 0 var(--line),0 14px 30px var(--skugga)}
     .knapp:hover,.r-add:hover,.skannaknapp:hover,.rund:hover,.bock:hover{filter:brightness(1.06)}
     .appnav button:not([aria-current]):hover{color:var(--ink)}
   }
@@ -276,6 +281,40 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
   .tangent{display:inline-block;margin-left:6px;padding:0 7px;border:2px solid var(--line);border-radius:8px;font-size:.78rem;color:var(--mut);font-weight:700;line-height:1.5}
   .skannaknapp .tangent{border-color:color-mix(in srgb,var(--accink) 55%,transparent);color:var(--accink);opacity:.85}
 }
+
+/* ---------- Varm och lugn bokstil ---------- */
+body{font-family:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(1200px 600px at 15% -10%,var(--pappersglans),transparent 70%),var(--bg);background-attachment:fixed}
+h1{font-family:var(--serif);font-weight:600;font-style:italic;letter-spacing:-.01em;color:var(--ink);font-size:clamp(2.4rem,9vw,3.4rem)}
+h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--acc);margin-top:12px;opacity:.75}
+.sub{margin-top:10px;font-weight:600;letter-spacing:.01em}
+.ark h2.rubrik,.fraga h2,.valkommen h2,.inst h2,.sek h3,.fynd h3{font-family:var(--serif);font-weight:600;letter-spacing:0}
+.ark h2.rubrik{font-weight:500}
+.kort h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;line-height:1.25}
+.typ{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem}
+.forfattare,.kort .liten{font-style:italic}
+/* Kort som papper, med en smal bokrygg i kanten */
+.kort{border-radius:16px;box-shadow:inset 5px 0 0 var(--dc),0 1px 0 var(--line),0 8px 22px var(--skugga);padding-left:20px}
+.sek{border-radius:18px;box-shadow:0 1px 0 var(--line),0 8px 22px var(--skugga)}
+.sek.status{box-shadow:inset 5px 0 0 var(--dc),0 1px 0 var(--line),0 8px 22px var(--skugga)}
+.appnav,.valkommen,.resultat{box-shadow:0 1px 0 var(--line),0 8px 22px var(--skugga)}
+.kort.vill{--dc:var(--c-soon)} .kort.agd{--dc:var(--acc)} .kort.last{--dc:var(--c-seen)}
+/* Omslagen ser ut som riktiga böcker */
+.poster,.bokhuvud img,.bokhuvud .ph,.fynd img,.fynd .ph,.r-rad img,.r-rad .ph{border-radius:3px 9px 9px 3px;
+  box-shadow:inset 3px 0 0 rgba(0,0,0,.08),0 2px 3px rgba(60,35,15,.18),0 8px 18px rgba(60,35,15,.14)}
+.poster.ph,.bokhuvud .ph,.fynd .ph,.r-rad .ph{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),color-mix(in srgb,var(--c-soon) 18%,var(--card)));color:var(--acc)}
+.badge{border-radius:8px;font-weight:700;background:color-mix(in srgb,var(--dc) 16%,var(--card));color:var(--ink)}
+.bock{border-color:var(--line);color:var(--mut)}
+.bock.pa{background:var(--c-seen);border-color:var(--c-seen);color:var(--card)}
+.sok,.falt input,.isbnfalt input,.inst input.text,select,.filter button{border-color:var(--line)}
+.sok{background:var(--card)}
+.skannaknapp{box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 30%,transparent)}
+.tomt{font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.tomt b{font-family:"Nunito",sans-serif;font-style:normal;font-size:1rem}
+footer{font-style:italic}
+#msg{border-radius:14px}
+@media (prefers-reduced-motion:no-preference){.kort,.sek,.appnav button,.knapp{transition:transform .2s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease}}
+@media (min-width: 900px){ .kort{padding-left:22px} }
 </style>
 </head>
 <body>
@@ -405,7 +444,7 @@ footer{color:var(--mut);font-size:.8rem;line-height:1.5;margin:32px 0 0;text-ali
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : mq.matches; };
   const themeChoice = () => document.documentElement.dataset.theme || 'auto';
   function paintTheme() {
-    document.querySelector('meta[name="theme-color"]').content = isDark() ? '#101a28' : '#e8f2fb';
+    document.querySelector('meta[name="theme-color"]').content = isDark() ? '#1c1713' : '#f5ede1';
     document.querySelectorAll('[data-tema]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tema === themeChoice())));
   }
   function setTheme(v) {
