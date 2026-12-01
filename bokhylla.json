@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:43:42.513Z",
+  "uppdaterad": "2026-12-01T20:43:52.119Z",
   "items": [
     {
       "id": "ISBN-9789170022463",
@@ -13,11 +13,13 @@
       "isbn": "9789170022463",
       "want": false,
       "owned": true,
-      "read": false,
+      "read": true,
       "added": "2026-12-01",
       "addedAt": 1796157596493,
-      "updatedAt": 1796157820476,
-      "cover": 479306
+      "updatedAt": 1796157830236,
+      "cover": 479306,
+      "readDate": "2026-12-01",
+      "readAt": 1796157830236
     },
     {
       "id": "OL15414340W",
