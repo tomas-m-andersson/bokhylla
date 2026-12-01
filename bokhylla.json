@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:18:25.180Z",
+  "uppdaterad": "2026-12-01T20:18:35.224Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -213,14 +213,14 @@
       "title": "Winter's Heart",
       "authors": "Robert Jordan",
       "year": "2000",
-      "cover": 389903,
+      "cover": 15240561,
       "pages": 668,
       "added": "2026-11-15",
       "addedAt": 1794697386821,
       "want": false,
       "owned": false,
       "read": true,
-      "updatedAt": 1796156303281,
+      "updatedAt": 1796156313311,
       "readDate": "2026-12-01",
       "readAt": 1796156147687
     },
