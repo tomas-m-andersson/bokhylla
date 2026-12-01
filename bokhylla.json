@@ -1,7 +1,7 @@
 {
   "app": "bokhylla",
   "version": 1,
-  "uppdaterad": "2026-12-01T20:21:54.787Z",
+  "uppdaterad": "2026-12-01T20:22:00.895Z",
   "items": [
     {
       "id": "OL15414340W",
@@ -281,7 +281,7 @@
       "title": "Invandrarna",
       "authors": "Vilhelm Moberg",
       "year": "1952",
-      "cover": 664444,
+      "cover": 15101182,
       "pages": 568,
       "added": "2026-11-14",
       "addedAt": 1794697167478,
@@ -290,7 +290,7 @@
       "read": true,
       "readDate": "2026-11-14",
       "readAt": 1794697177576,
-      "updatedAt": 1796152845158
+      "updatedAt": 1796156518966
     },
     {
       "id": "OL1379948W",
