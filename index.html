@@ -378,12 +378,39 @@ footer{font-style:italic}
   .sek.status{padding-left:18px}
 }
 @media (min-width: 900px) and (hover: hover){ .kort:hover{box-shadow:0 1px 0 var(--line),0 14px 30px var(--skugga)} }
+
+/* ---------- Loggan: en bokstav på varje bokrygg ---------- */
+.logga{--s:.78;margin:0;display:inline-flex;flex-direction:column;align-items:stretch;font-size:0;line-height:1}
+.logga::after{display:none}
+.logga-rad{display:flex;align-items:flex-end;padding:0 calc(4px*var(--s))}
+.lb{position:relative;flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px);padding:calc(6px*var(--s)) 0;
+  background-color:var(--bg);color:var(--ink);border-radius:3px 3px 2px 2px;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.12) 30%,rgba(255,255,255,.04) 60%,rgba(0,0,0,.25));
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14),1px 0 2px rgba(40,22,10,.3)}
+.lb i{display:block;font-style:normal}
+.lb b{display:flex;justify-content:center;box-sizing:border-box;width:100%;font-family:var(--serif);font-weight:700;font-style:normal;font-size:calc(var(--fs)*var(--s)*1px);line-height:1}
+.lb-mellan{margin-left:calc(12px*var(--s))}
+.lb-lutar{transform:rotate(8deg);transform-origin:bottom left}
+.lb-band{width:100%;height:calc(4px*var(--s));border-top:1px solid rgba(225,190,120,.9);border-bottom:1px solid rgba(225,190,120,.9);box-sizing:border-box}
+.lb-cap{width:100%;height:calc(11px*var(--s));background:rgba(0,0,0,.28)}
+.lb-cap.upp{margin-top:calc(-6px*var(--s));border-bottom:1px solid rgba(225,190,120,.9);border-radius:3px 3px 0 0}
+.lb-cap.ner{margin-bottom:calc(-6px*var(--s));border-top:1px solid rgba(225,190,120,.9);border-radius:0 0 2px 2px}
+.lb-dots{display:flex!important;gap:3px}
+.lb-dots i{width:4px;height:4px;border-radius:50%;background:#e1be78}
+.lb-linje{width:60%;height:1px;background:#e1be78}
+.stil-label b{width:74%;padding:calc(5px*var(--s)) 0;background:#f3e7cf;color:#3a2e25;border:1px solid #c9a35c;border-radius:2px}
+.stil-stripe b{padding:calc(6px*var(--s)) 0;background:var(--rand);color:var(--randink)}
+.stil-plain b{font-weight:500;font-style:italic}
+.logga-plan{display:block;height:calc(8px*var(--s));border-radius:2px;background:linear-gradient(#b07a4c,#8a5a36 60%,#6b4428);box-shadow:0 4px 6px rgba(40,22,10,.3)}
+@media (min-width: 900px){.logga{--s:1.05}}
+@media (max-width: 360px){.logga{--s:.68}}
 </style>
 </head>
 <body>
 <main>
   <div class="top">
-    <h1>Min bokhylla</h1>
+    <h1 class="logga" aria-label="Min bokhylla"><span class="logga-rad" aria-hidden="true"><span class="lb stil-band" style="--w:35.0;--h:64;--fs:20;--bg:#9a5a3c;--ink:#f3e7cf"><i class="lb-band"></i><b>M</b><i class="lb-band"></i></span><span class="lb stil-cap" style="--w:20.2;--h:76;--fs:15.8;--bg:#2f4a3a;--ink:#f3e7cf"><i class="lb-cap upp"></i><b>I</b><i class="lb-cap ner"></i></span><span class="lb stil-label" style="--w:28.0;--h:56;--fs:20;--bg:#7a2e2a;--ink:#f3e7cf"><i></i><b>N</b><i></i></span><span class="lb stil-dots lb-mellan" style="--w:39.2;--h:70;--fs:20;--bg:#283a52;--ink:#f3e7cf"><i class="lb-dots"><i></i><i></i><i></i></i><b>B</b><i class="lb-linje"></i></span><span class="lb stil-stripe" style="--w:24.6;--h:80;--fs:19.2;--bg:#b8862f;--ink:#3a2e25;--rand:#7a2e2a;--randink:#f3e7cf"><i></i><b>O</b><i></i></span><span class="lb stil-band" style="--w:31.4;--h:58;--fs:20;--bg:#4c2f45;--ink:#f3e7cf"><i class="lb-band"></i><b>K</b><i class="lb-band"></i></span><span class="lb stil-plain" style="--w:26.6;--h:73;--fs:20;--bg:#e8dcc3;--ink:#3a2e25"><i></i><b>H</b><i></i></span><span class="lb stil-cap" style="--w:36.4;--h:62;--fs:20;--bg:#2e5552;--ink:#f3e7cf"><i class="lb-cap upp"></i><b>Y</b><i class="lb-cap ner"></i></span><span class="lb stil-label" style="--w:22.4;--h:82;--fs:17.5;--bg:#5a3b26;--ink:#f3e7cf"><i></i><b>L</b><i></i></span><span class="lb stil-stripe" style="--w:29.4;--h:60;--fs:20;--bg:#8c3b2e;--ink:#f3e7cf;--rand:#b8862f;--randink:#2c1f0f"><i></i><b>L</b><i></i></span><span class="lb stil-dots lb-lutar" style="--w:33.0;--h:69;--fs:20;--bg:#33445e;--ink:#f3e7cf"><i class="lb-dots"><i></i><i></i><i></i></i><b>A</b><i class="lb-linje"></i></span></span><span class="logga-plan" aria-hidden="true"></span></h1>
     <div class="icons">
       <button id="btnInst" class="rund" type="button" aria-label="Inställningar" title="Inställningar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
